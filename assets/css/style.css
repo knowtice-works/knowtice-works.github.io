@@ -1,0 +1,1332 @@
+@charset "UTF-8";
+
+/* ========================================
+   1. デザイントークン（CSSカスタムプロパティ）
+   ======================================== */
+:root {
+  /* ベースカラー（knowtice 親ブランド：白・グレー基調） */
+  --bg-body: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f5f7fa;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --border-subtle: #dde3ec;
+  --border-strong: #c3cddb;
+
+  /* テキストカラー */
+  --text-primary: #1f2937;
+  --text-secondary: #5b6678;
+  --text-muted: #7b8798;
+
+  /* ブランド共通アクセント（knowtice：濃い目の水色） */
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-soft: #e0f2fe;
+
+  /* Abyss 専用アクセント（深紅・琥珀：Games 用カラー未定のため暫定維持） */
+  --abyss-accent: #e05a47;
+  --abyss-accent-hover: #ec705e;
+  --abyss-gold: #d99b43;
+  --abyss-soft: rgba(224, 90, 71, 0.16);
+  --abyss-gold-soft: rgba(217, 155, 67, 0.14);
+
+  /* 状態色（白背景向け高コントラスト） */
+  --status-dev-bg: #fef3c7;
+  --status-dev-text: #92400e;
+  --status-dev-border: #fcd34d;
+  --status-prep-bg: #e0f2fe;
+  --status-prep-text: #0369a1;
+  --status-prep-border: #7dd3fc;
+
+  /* レイアウト・タイポグラフィ */
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+  --font-code: "M PLUS 1 Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --container-max: 1120px;
+  --header-height: 68px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --transition: 0.2s ease;
+}
+
+/* ========================================
+   2. リセット・ベーススタイル
+   ======================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-primary);
+  background-color: var(--bg-body);
+  background-image: radial-gradient(circle at 80% 0%, rgba(2, 132, 199, 0.06), transparent 44%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Abyss ページ（Games 用カラー未定のためダーク基調を暫定維持） */
+body.theme-abyss {
+  --bg-body: #0f141e;
+  --bg-surface: #161d2b;
+  --bg-surface-alt: #1c2536;
+  --bg-header: rgba(15, 20, 30, 0.88);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #eef2f8;
+  --text-secondary: #a8b4c8;
+  --text-muted: #7c899f;
+  --accent: #4ea8de;
+  --accent-hover: #6bb9e8;
+  --accent-soft: rgba(78, 168, 222, 0.14);
+  --status-dev-bg: rgba(217, 155, 67, 0.16);
+  --status-dev-text: #f0be6e;
+  --status-dev-border: rgba(217, 155, 67, 0.35);
+  --status-prep-bg: rgba(78, 168, 222, 0.15);
+  --status-prep-text: #85c9f0;
+  --status-prep-border: rgba(78, 168, 222, 0.35);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.32);
+
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(224, 90, 71, 0.15), transparent 48%),
+    radial-gradient(circle at 12% 35%, rgba(217, 155, 67, 0.07), transparent 40%);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-abyss :focus-visible {
+  outline-color: var(--abyss-gold);
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 0.6em;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========================================
+   3. ヘッダー・ナビゲーション
+   ======================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: var(--bg-header);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 24px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-code);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-logo:hover {
+  color: var(--accent-hover);
+}
+
+.theme-abyss .brand-logo:hover {
+  color: #ffffff;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  font-family: var(--font-code);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.theme-abyss .brand-mark {
+  background: linear-gradient(135deg, var(--accent), #2b6cb0);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-code);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-alt);
+}
+
+.theme-abyss .nav-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link.is-active {
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+}
+
+.theme-abyss .nav-link.is-active {
+  background: var(--abyss-soft);
+  color: #ffd5cf;
+}
+
+.nav-link--accent {
+  color: #b83d2d;
+  border: 1px solid rgba(224, 90, 71, 0.45);
+}
+
+.nav-link--accent:hover {
+  background: rgba(224, 90, 71, 0.1);
+  color: #9e3123;
+}
+
+.theme-abyss .nav-link--accent {
+  color: #ffd5cf;
+  border-color: rgba(224, 90, 71, 0.35);
+}
+
+.theme-abyss .nav-link--accent:hover {
+  background: var(--abyss-soft);
+  color: #ffffff;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: var(--bg-surface-alt);
+}
+
+.theme-abyss .menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.menu-toggle-lines {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  transition: background-color var(--transition);
+}
+
+.menu-toggle-lines::before,
+.menu-toggle-lines::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--transition), top var(--transition);
+}
+
+.menu-toggle-lines::before {
+  top: -6px;
+}
+
+.menu-toggle-lines::after {
+  top: 6px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* ========================================
+   4. 共通コンポーネント（ボタン・バッジ・セクション）
+   ======================================== */
+.section {
+  padding: 72px 0;
+}
+
+.section--alt {
+  background: var(--bg-surface-alt);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.theme-abyss .section--alt {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.section-header {
+  margin-bottom: 36px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-code);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.theme-abyss .section-eyebrow {
+  color: var(--abyss-gold);
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  color: var(--text-primary);
+}
+
+.section-lead {
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+}
+
+.theme-abyss .btn--primary,
+.theme-abyss .btn--primary:hover {
+  color: #08101a;
+}
+
+.btn--abyss {
+  background: linear-gradient(135deg, var(--abyss-accent), #b83d2d);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(224, 90, 71, 0.28);
+}
+
+.btn--abyss:hover {
+  background: linear-gradient(135deg, var(--abyss-accent-hover), #c94635);
+  color: #ffffff;
+}
+
+.btn--secondary {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn--secondary:hover {
+  background: var(--bg-surface-alt);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.theme-abyss .btn--secondary {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.theme-abyss .btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-strong);
+  color: #ffffff;
+}
+
+.btn--disabled {
+  background: var(--bg-surface-alt);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.theme-abyss .btn--disabled {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+  color: var(--text-secondary);
+}
+
+.theme-abyss .badge {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.badge--dev {
+  background: var(--status-dev-bg);
+  color: var(--status-dev-text);
+  border-color: var(--status-dev-border);
+}
+
+.badge--prep {
+  background: var(--status-prep-bg);
+  color: var(--status-prep-text);
+  border-color: var(--status-prep-border);
+}
+
+.badge--abyss {
+  background: var(--abyss-soft);
+  color: #ffbeb4;
+  border-color: rgba(224, 90, 71, 0.4);
+}
+
+/* ========================================
+   5. トップページ ヒーロー・注目作品・カード
+   ======================================== */
+.hero {
+  padding: 88px 0 64px;
+}
+
+.hero-inner {
+  width: 100%;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.hero-lead {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.page-hero {
+  padding: 64px 0 40px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-hero-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+}
+
+.page-hero-lead {
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.featured-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.featured-media {
+  position: relative;
+  background: #090c12;
+  min-height: 260px;
+}
+
+.featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-body {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-title {
+  font-size: 1.55rem;
+  margin-bottom: 12px;
+}
+
+.featured-text {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.card--media {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-media {
+  aspect-ratio: 16 / 9;
+  background: #090c12;
+  overflow: hidden;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card--media:hover .card-media img {
+  transform: scale(1.03);
+}
+
+.card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.card-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-family: var(--font-code);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-abyss .card-tag {
+  color: var(--abyss-gold);
+}
+
+/* ========================================
+   6. お知らせ・リスト・テーブル
+   ======================================== */
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 120px 110px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.news-date {
+  font-family: var(--font-code);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.news-category {
+  display: inline-flex;
+  justify-content: center;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  font-family: var(--font-code);
+  color: var(--accent-hover);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.theme-abyss .news-category {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+}
+
+.news-body {
+  color: var(--text-primary);
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.info-table th,
+.info-table td {
+  padding: 16px 20px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.info-table tr:last-child th,
+.info-table tr:last-child td {
+  border-bottom: none;
+}
+
+.info-table th {
+  width: 240px;
+  background: var(--bg-surface-alt);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.theme-abyss .info-table th {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.info-table td {
+  color: var(--text-primary);
+}
+
+.note-box {
+  margin-top: 20px;
+  padding: 18px 22px;
+  border-left: 3px solid var(--abyss-gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--abyss-gold-soft);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.note-box--info {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.note-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* パンくずリスト */
+.breadcrumb {
+  margin-bottom: 24px;
+  font-family: var(--font-code);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--text-muted);
+}
+
+.breadcrumb a {
+  color: var(--text-secondary);
+}
+
+.breadcrumb a:hover {
+  color: var(--text-primary);
+}
+
+/* ========================================
+   7. Abyss 専用セクション
+   ======================================== */
+.abyss-hero {
+  position: relative;
+  padding: 64px 0 72px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(224, 90, 71, 0.22);
+}
+
+.abyss-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.abyss-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.abyss-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  border: 1px solid rgba(217, 155, 67, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.abyss-subtitle {
+  display: block;
+  color: var(--abyss-gold);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.abyss-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.abyss-catchcopy {
+  font-size: clamp(1.15rem, 2vw, 1.38rem);
+  font-weight: 700;
+  color: #ffdcd6;
+  margin-bottom: 14px;
+}
+
+.abyss-lead {
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.abyss-key-visual {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(217, 155, 67, 0.35);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  background: #080a0f;
+}
+
+.abyss-key-visual img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.feature-card {
+  background: linear-gradient(180deg, #181c28 0%, #131722 100%);
+  border: 1px solid rgba(217, 155, 67, 0.22);
+  border-radius: var(--radius-md);
+  padding: 28px;
+}
+
+.feature-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background: var(--abyss-soft);
+  border: 1px solid rgba(224, 90, 71, 0.4);
+  font-family: var(--font-code);
+  color: #ffbeb4;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* スクリーンショットギャラリー */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.gallery-item:hover {
+  border-color: rgba(217, 155, 67, 0.5);
+  transform: translateY(-2px);
+}
+
+.gallery-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: #080b10;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.gallery-trigger img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-trigger:hover img {
+  transform: scale(1.02);
+}
+
+.gallery-caption {
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* PV 動画プレーヤー */
+.pv-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  border: 1px solid rgba(217, 155, 67, 0.35);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.pv-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #080a0f;
+}
+
+.pv-caption {
+  padding: 12px 18px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+/* PV 動画公開枠（軽量版またはYouTube差し替え用） */
+.pv-placeholder {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 860px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(217, 155, 67, 0.35);
+  background: #090c12;
+  box-shadow: var(--shadow-card);
+}
+
+.pv-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45);
+}
+
+.pv-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(8, 10, 15, 0.3), rgba(8, 10, 15, 0.72));
+}
+
+.pv-play-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(217, 155, 67, 0.65);
+  background: rgba(224, 90, 71, 0.25);
+  color: #ffffff;
+  font-size: 1.5rem;
+  padding-left: 4px;
+}
+
+.pv-overlay-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.pv-overlay-text {
+  max-width: 52ch;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
+/* テスター募集カード */
+.recruit-card {
+  background: linear-gradient(135deg, rgba(224, 90, 71, 0.12), rgba(22, 29, 43, 0.96) 55%);
+  border: 1px solid rgba(224, 90, 71, 0.38);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-card);
+}
+
+.recruit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.recruit-box {
+  background: rgba(15, 20, 30, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.recruit-box h3 {
+  font-size: 1rem;
+  color: var(--abyss-gold);
+  margin-bottom: 10px;
+}
+
+.recruit-box ul {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.recruit-box li + li {
+  margin-top: 6px;
+}
+
+/* ========================================
+   8. ライトボックスモーダル
+   ======================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 8, 13, 0.9);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 1040px;
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-image {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  background: #05070b;
+}
+
+.lightbox-caption {
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(15, 20, 30, 0.85);
+  color: #ffffff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-close:hover {
+  background: var(--abyss-accent);
+  border-color: var(--abyss-accent);
+}
+
+/* 埋め込みお問い合わせフォーム（枠なしフラット配置） */
+.form-embed-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  border: none;
+  background: transparent;
+}
+
+.form-embed {
+  display: block;
+  width: 100%;
+  height: 2050px;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.form-fallback {
+  max-width: 720px;
+  margin: 16px auto 0;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* ========================================
+   9. フッター
+   ======================================== */
+.site-footer {
+  padding: 48px 0 36px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.theme-abyss .site-footer {
+  background: rgba(8, 11, 17, 0.65);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--text-primary);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+/* ========================================
+   10. レスポンシブ対応
+   ======================================== */
+@media (max-width: 900px) {
+  .featured-card,
+  .abyss-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .info-table th {
+    width: 180px;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 20px 20px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-card);
+    display: none;
+  }
+
+  .theme-abyss .site-nav {
+    background: rgba(15, 20, 30, 0.98);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 12px 14px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .hero {
+    padding: 60px 0 48px;
+  }
+
+  .grid-2,
+  .gallery-grid,
+  .recruit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-embed {
+    height: 2300px;
+  }
+
+  .featured-body,
+  .recruit-card {
+    padding: 24px;
+  }
+
+  .news-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .news-category {
+    width: fit-content;
+  }
+
+  .info-table,
+  .info-table tbody,
+  .info-table tr,
+  .info-table th,
+  .info-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .info-table th {
+    border-bottom: none;
+    padding-bottom: 6px;
+  }
+
+  .info-table td {
+    padding-top: 6px;
+  }
+}

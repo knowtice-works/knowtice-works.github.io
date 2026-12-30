@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games｜knowtice</title>
+  <meta name="description" content="knowtice の個人開発ゲーム一覧。Google Play 公開準備中の第1作『ABYSS 〜底なし迷宮、果てなき剣〜』をはじめ、制作中・今後の作品情報をまとめています。">
+  <!-- OGP -->
+  <meta property="og:title" content="Games｜knowtice">
+  <meta property="og:description" content="knowtice が個人開発しているゲーム作品の一覧です。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://knowtice-works.github.io/games/">
+  <meta property="og:site_name" content="knowtice">
+  <meta property="og:image" content="https://knowtice-works.github.io/assets/images/abyss/feature_banner.png">
+  <link rel="icon" href="../assets/images/abyss/app_icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@500;600;700&family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">k</span>
+        <span>knowtice</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く" data-menu-toggle>
+        <span class="menu-toggle-lines" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="メインナビゲーション" data-site-nav>
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../works/index.html">Works</a>
+        <a class="nav-link is-active" href="./index.html" aria-current="page">Games</a>
+        <a class="nav-link" href="../about/index.html">About</a>
+        <a class="nav-link" href="../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-eyebrow">Games</span>
+        <h1 class="page-hero-title">ゲーム作品</h1>
+        <p class="page-hero-lead">
+          knowtice で個人開発しているゲームタイトルの一覧です。Google Play 向けや、将来の Steam 展開を視野に制作を進めています。
+        </p>
+      </div>
+    </section>
+
+    <!-- 注目・制作中タイトル -->
+    <section class="section" aria-labelledby="games-list-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Lineup</span>
+          <h2 id="games-list-heading" class="section-title">開発中タイトル</h2>
+        </div>
+
+        <article class="featured-card">
+          <a class="featured-media" href="./abyss/index.html">
+            <img src="../assets/images/abyss/feature_banner.png" alt="ABYSS キービジュアル：地下迷宮と溶岩を見渡す剣士とロゴ" width="1920" height="1080">
+          </a>
+          <div class="featured-body">
+            <div class="badge-row">
+              <span class="badge badge--dev">開発中</span>
+              <span class="badge badge--prep">Google Play 公開準備中</span>
+            </div>
+            <h3 class="featured-title">ABYSS 〜底なし迷宮、果てなき剣〜</h3>
+            <p class="featured-text">
+              倒れても、成長は失われない。何度でも、深淵の先へ。魔法のない剣の世界を舞台に、自動生成ダンジョンや装備厳選を楽しめる2Dドット絵ローグライト／ハクスラです。
+            </p>
+            <div class="btn-group">
+              <a class="btn btn--abyss" href="./abyss/index.html">作品ページ・PVを見る</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 今後の予定 -->
+    <section class="section section--alt" aria-labelledby="future-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Coming Next</span>
+          <h2 id="future-heading" class="section-title">今後の展開について</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="badge-row">
+              <span class="badge badge--prep">予定・未定</span>
+            </div>
+            <span class="card-tag">Platform</span>
+            <h3 class="card-title">PC / Steam 向け展開の検討</h3>
+            <p class="card-text">
+              『Abyss』の Android 版公開後を見据え、Windows / Steam での展開や新しいゲーム作品の企画も順次検討していきます。
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Works</span>
+            <h3 class="card-title">業務支援ツール・開発支援</h3>
+            <p class="card-text">
+              kintone プラグインや GAS などの業務ツール開発、システム開発支援・コンサルティングについては Works ページをご覧ください。
+            </p>
+            <div class="card-footer">
+              <a class="btn btn--secondary" href="../works/index.html">Works ページへ</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-logo" href="../index.html">
+            <span class="brand-mark" aria-hidden="true">k</span>
+            <span>knowtice</span>
+          </a>
+          <p style="margin-top: 10px; max-width: 42ch;">
+            個人開発者によるポートフォリオ・作品紹介サイトです。
+          </p>
+        </div>
+        <ul class="footer-links" aria-label="フッターナビゲーション">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../works/index.html">Works</a></li>
+          <li><a href="./index.html">Games</a></li>
+          <li><a href="../about/index.html">About</a></li>
+          <li><a href="../contact/index.html">Contact</a></li>
+          <li><span style="color: var(--text-muted);">X（準備中）</span></li>
+          <li><span style="color: var(--text-muted);">YouTube（準備中）</span></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 knowtice</span>
+        <span>掲載中の開発画面・仕様は制作中の内容を含みます。</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
