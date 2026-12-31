@@ -1016,6 +1016,14 @@ ul {
   background: #080a0f;
 }
 
+.pv-iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #080a0f;
+}
+
 .pv-caption {
   padding: 12px 18px;
   font-size: 0.9rem;
@@ -1120,6 +1128,63 @@ ul {
 
 .recruit-box li + li {
   margin-top: 6px;
+}
+
+/* 親ブランド（ライトテーマ）向けゲーム詳細ページ互換スタイル */
+body:not(.theme-abyss) .abyss-hero {
+  border-bottom-color: var(--border-subtle);
+}
+
+body:not(.theme-abyss) .abyss-title {
+  color: var(--text-primary);
+}
+
+body:not(.theme-abyss) .abyss-subtitle {
+  color: var(--accent-hover);
+}
+
+body:not(.theme-abyss) .abyss-catchcopy {
+  color: var(--accent);
+}
+
+body:not(.theme-abyss) .abyss-icon {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+body:not(.theme-abyss) .abyss-key-visual {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+body:not(.theme-abyss) .feature-card {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+body:not(.theme-abyss) .feature-num {
+  background: var(--accent-soft);
+  border-color: #7dd3fc;
+  color: var(--accent-hover);
+}
+
+body:not(.theme-abyss) .recruit-card {
+  background: linear-gradient(135deg, var(--accent-soft), var(--bg-surface) 60%);
+  border-color: #7dd3fc;
+}
+
+body:not(.theme-abyss) .recruit-box {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+body:not(.theme-abyss) .recruit-box h3 {
+  color: var(--accent-hover);
+}
+
+body:not(.theme-abyss) .pv-wrapper {
+  border-color: var(--border-strong);
 }
 
 /* ========================================
