@@ -19,6 +19,12 @@ const NAV_OPEN_CLASS = "is-open";
  */
 const MODAL_OPEN_CLASS = "modal-open";
 
+/**
+ * デスクトップ表示へ切り替わるメディアクエリ文字列
+ * @type {string}
+ */
+const DESKTOP_MEDIA_QUERY = "(min-width: 761px)";
+
 // ========================================
 // モバイルナビゲーション制御
 // ========================================
@@ -41,6 +47,7 @@ function setNavigationOpen(toggleButton, navElement, isOpen) {
 
 /**
  * モバイルナビゲーションメニューを初期化する。
+ * リンク押下・ESC・メニュー外クリック・PC幅へのリサイズ時に自動で閉じる。
  * @returns {void}
  */
 function initMobileNavigation() {
@@ -62,17 +69,50 @@ function initMobileNavigation() {
     });
   });
 
+  document.addEventListener("click", (event) => {
+    if (!navElement.classList.contains(NAV_OPEN_CLASS)) {
+      return;
+    }
+    const target = event.target;
+    if (target instanceof Node && !navElement.contains(target) && !toggleButton.contains(target)) {
+      setNavigationOpen(toggleButton, navElement, false);
+    }
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && navElement.classList.contains(NAV_OPEN_CLASS)) {
       setNavigationOpen(toggleButton, navElement, false);
       toggleButton.focus();
     }
   });
+
+  const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  const handleMediaChange = (event) => {
+    if (event.matches && navElement.classList.contains(NAV_OPEN_CLASS)) {
+      setNavigationOpen(toggleButton, navElement, false);
+    }
+  };
+  if (typeof mediaQuery.addEventListener === "function") {
+    mediaQuery.addEventListener("change", handleMediaChange);
+  }
 }
 
 // ========================================
 // ライトボックス（画像拡大表示）制御
 // ========================================
+
+/**
+ * ライトボックス内のフォーカス可能要素を取得する。
+ * @param {HTMLElement} lightbox - ライトボックスのルート要素
+ * @returns {Array<HTMLElement>} フォーカス可能要素の一覧
+ */
+function getFocusableElements(lightbox) {
+  return Array.from(
+    lightbox.querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el instanceof HTMLElement);
+}
 
 /**
  * ライトボックスモーダルを開き、指定画像とキャプションを表示する。
@@ -94,7 +134,7 @@ function openLightbox(
   alt,
   caption
 ) {
-  imageElement.src = src;
+  imageElement.setAttribute("src", src);
   imageElement.alt = alt;
   captionElement.textContent = caption;
   lightbox.hidden = false;
@@ -104,6 +144,7 @@ function openLightbox(
 
 /**
  * ライトボックスモーダルを閉じ、呼び出し元要素へフォーカスを戻す。
+ * 空の src="" による不要な再リクエストを防ぐため removeAttribute を使用する。
  * @param {HTMLElement} lightbox - ライトボックスのルート要素
  * @param {HTMLImageElement} imageElement - 拡大表示用の img 要素
  * @param {HTMLElement | null} lastTrigger - 開いた際のトリガー要素
@@ -111,7 +152,8 @@ function openLightbox(
  */
 function closeLightbox(lightbox, imageElement, lastTrigger) {
   lightbox.hidden = true;
-  imageElement.src = "";
+  imageElement.removeAttribute("src");
+  imageElement.alt = "";
   document.body.classList.remove(MODAL_OPEN_CLASS);
 
   if (lastTrigger && typeof lastTrigger.focus === "function") {
@@ -120,7 +162,7 @@ function closeLightbox(lightbox, imageElement, lastTrigger) {
 }
 
 /**
- * スクリーンショットギャラリーのライトボックス機能を初期化する。
+ * スクリーンショットギャラリーのライトボックス機能（フォーカストラップ含む）を初期化する。
  * @returns {void}
  */
 function initLightbox() {
@@ -177,8 +219,30 @@ function initLightbox() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !lightbox.hidden) {
+    if (lightbox.hidden) {
+      return;
+    }
+
+    if (event.key === "Escape") {
       closeLightbox(lightbox, imageElement, lastTrigger);
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const focusable = getFocusableElements(lightbox);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 }

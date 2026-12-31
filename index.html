@@ -19,12 +19,17 @@
   <link rel="stylesheet" href="./assets/css/style.css">
   <script src="./assets/js/main.js" defer></script>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TYL79DMJL1"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag("js", new Date());
-    gtag("config", "G-TYL79DMJL1");
+    if (location.hostname !== "127.0.0.1" && location.hostname !== "localhost") {
+      var gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-TYL79DMJL1";
+      document.head.appendChild(gaScript);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-TYL79DMJL1");
+    }
   </script>
 </head>
 <body>
@@ -138,7 +143,7 @@
           <li class="news-item">
             <span class="news-date">2026.12.30</span>
             <span class="news-category">お知らせ</span>
-            <span class="news-body">knowtice 公式サイトの初期構成を公開準備中です。</span>
+            <span class="news-body">knowtice 公式サイトを公開しました。</span>
           </li>
           <li class="news-item">
             <span class="news-date">2026.12.30</span>
@@ -163,16 +168,18 @@
             個人開発者によるポートフォリオ・作品紹介サイトです。
           </p>
         </div>
-        <ul class="footer-links" aria-label="フッターナビゲーション">
-          <li><a href="./index.html">Home</a></li>
-          <li><a href="./works/index.html">Works</a></li>
-          <li><a href="./games/index.html">Games</a></li>
-          <li><a href="./about/index.html">About</a></li>
-          <li><a href="./contact/index.html">Contact</a></li>
-          <!-- SNSリンク確定後に差し替えてください -->
-          <li><span style="color: var(--text-muted);">X（準備中）</span></li>
-          <li><span style="color: var(--text-muted);">YouTube（準備中）</span></li>
-        </ul>
+        <nav aria-label="フッターナビゲーション">
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./works/index.html">Works</a></li>
+            <li><a href="./games/index.html">Games</a></li>
+            <li><a href="./about/index.html">About</a></li>
+            <li><a href="./contact/index.html">Contact</a></li>
+            <!-- SNSリンク確定後に差し替えてください -->
+            <li><span style="color: var(--text-muted);">X（準備中）</span></li>
+            <li><span style="color: var(--text-muted);">YouTube（準備中）</span></li>
+          </ul>
+        </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 knowtice</span>

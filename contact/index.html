@@ -19,12 +19,17 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/main.js" defer></script>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TYL79DMJL1"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag("js", new Date());
-    gtag("config", "G-TYL79DMJL1");
+    if (location.hostname !== "127.0.0.1" && location.hostname !== "localhost") {
+      var gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-TYL79DMJL1";
+      document.head.appendChild(gaScript);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-TYL79DMJL1");
+    }
   </script>
 </head>
 <body>
@@ -69,14 +74,14 @@
             <span class="card-tag">Games</span>
             <h3 class="card-title">ゲーム作品に関するご連絡</h3>
             <p class="card-text">
-              『Abyss』のテスト参加に関するご質問、不具合のご報告、メディア掲載・取材のご連絡などを受け付け予定です。
+              『Abyss』のテスト参加に関するご質問、不具合のご報告、メディア掲載・取材のご連絡などを受け付けています。
             </p>
           </article>
           <article class="card">
             <span class="card-tag">Consulting &amp; Tools</span>
             <h3 class="card-title">システム開発支援・コンサルのご相談</h3>
             <p class="card-text">
-              kintone プラグイン・業務効率化ツールに関するご質問や、開発支援・業務改善コンサルティングのご相談を受け付け予定です。
+              kintone プラグイン・業務効率化ツールに関するご質問や、開発支援・業務改善コンサルティングのご相談を受け付けています。
             </p>
           </article>
         </div>
@@ -91,7 +96,6 @@
             class="form-embed"
             src="https://docs.google.com/forms/d/e/1FAIpQLSdBNl41yTy3YbI_raGdvEuwo6zzBSwiz9TvgWnqWfBzk4xi-Q/viewform?embedded=true"
             height="2050"
-            scrolling="no"
             title="knowtice お問い合わせフォーム"
             loading="lazy"
           >読み込んでいます…</iframe>
@@ -116,15 +120,17 @@
             個人開発者によるポートフォリオ・作品紹介サイトです。
           </p>
         </div>
-        <ul class="footer-links" aria-label="フッターナビゲーション">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../works/index.html">Works</a></li>
-          <li><a href="../games/index.html">Games</a></li>
-          <li><a href="../about/index.html">About</a></li>
-          <li><a href="./index.html">Contact</a></li>
-          <li><span style="color: var(--text-muted);">X（準備中）</span></li>
-          <li><span style="color: var(--text-muted);">YouTube（準備中）</span></li>
-        </ul>
+        <nav aria-label="フッターナビゲーション">
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../works/index.html">Works</a></li>
+            <li><a href="../games/index.html">Games</a></li>
+            <li><a href="../about/index.html">About</a></li>
+            <li><a href="./index.html">Contact</a></li>
+            <li><span style="color: var(--text-muted);">X（準備中）</span></li>
+            <li><span style="color: var(--text-muted);">YouTube（準備中）</span></li>
+          </ul>
+        </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 knowtice</span>

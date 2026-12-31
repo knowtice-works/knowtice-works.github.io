@@ -19,12 +19,17 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <script src="../../assets/js/main.js" defer></script>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TYL79DMJL1"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag("js", new Date());
-    gtag("config", "G-TYL79DMJL1");
+    if (location.hostname !== "127.0.0.1" && location.hostname !== "localhost") {
+      var gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-TYL79DMJL1";
+      document.head.appendChild(gaScript);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-TYL79DMJL1");
+    }
   </script>
 </head>
 <body class="theme-abyss">
@@ -40,7 +45,7 @@
       <nav id="site-nav" class="site-nav" aria-label="メインナビゲーション" data-site-nav>
         <a class="nav-link" href="../../index.html">Home</a>
         <a class="nav-link" href="../../works/index.html">Works</a>
-        <a class="nav-link is-active" href="../index.html" aria-current="page">Games</a>
+        <a class="nav-link is-active" href="../index.html">Games</a>
         <a class="nav-link" href="../../about/index.html">About</a>
         <a class="nav-link" href="../../contact/index.html">Contact</a>
       </nav>
@@ -281,15 +286,17 @@
             個人開発者によるポートフォリオ・作品紹介サイトです。
           </p>
         </div>
-        <ul class="footer-links" aria-label="フッターナビゲーション">
-          <li><a href="../../index.html">Home</a></li>
-          <li><a href="../../works/index.html">Works</a></li>
-          <li><a href="../index.html">Games</a></li>
-          <li><a href="../../about/index.html">About</a></li>
-          <li><a href="../../contact/index.html">Contact</a></li>
-          <li><span style="color: var(--text-muted);">X（準備中）</span></li>
-          <li><span style="color: var(--text-muted);">YouTube（準備中）</span></li>
-        </ul>
+        <nav aria-label="フッターナビゲーション">
+          <ul class="footer-links">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../works/index.html">Works</a></li>
+            <li><a href="../index.html">Games</a></li>
+            <li><a href="../../about/index.html">About</a></li>
+            <li><a href="../../contact/index.html">Contact</a></li>
+            <li><span style="color: var(--text-muted);">X（準備中）</span></li>
+            <li><span style="color: var(--text-muted);">YouTube（準備中）</span></li>
+          </ul>
+        </nav>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 knowtice</span>
@@ -302,7 +309,7 @@
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="スクリーンショット拡大表示" hidden data-lightbox>
     <div class="lightbox-content">
       <button class="lightbox-close" type="button" aria-label="閉じる" data-lightbox-close>&times;</button>
-      <img class="lightbox-image" src="" alt="" data-lightbox-image>
+      <img class="lightbox-image" alt="" data-lightbox-image>
       <p class="lightbox-caption" data-lightbox-caption></p>
     </div>
   </div>
